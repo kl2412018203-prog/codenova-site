@@ -1,0 +1,475 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | CodeNova</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/c0a2bf1066.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="preloader">
+    <div class="loader-wrapper">
+      <div class="loader"></div>
+      <h2>Loading <span>CodeNova...</span></h2>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <a href="index.html" class="logo">CodeNova</a>
+    <div class="menu-toggle">☰</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.php" class="admin-link" title="Admin Login"><i class="fa-solid fa-shield-alt"></i> Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text slide-left" style="transition-delay:0.2s;">
+      <h1>Our Work Speaks for Itself</h1>
+      <p>Discover the innovative projects that showcase our expertise in technology and design</p>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO STATS -->
+  <section class="content">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <i class="fa-solid fa-code fa-2x" style="color:#0078ff;"></i>
+        <h3>50+</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-users fa-2x" style="color:#0078ff;"></i>
+        <h3>100+</h3>
+        <p>Happy Clients</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-calendar fa-2x" style="color:#0078ff;"></i>
+        <h3>5+</h3>
+        <p>Years Experience</p>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-tools fa-2x" style="color:#0078ff;"></i>
+        <h3>20+</h3>
+        <p>Technologies Used</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT FILTERS -->
+  <section class="content">
+    <h1>Our Portfolio</h1>
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="web">Web Development</button>
+      <button class="filter-btn" data-filter="design">UI/UX Design</button>
+      <button class="filter-btn" data-filter="cloud">Cloud Solutions</button>
+      <button class="filter-btn" data-filter="cybersecurity">Cybersecurity</button>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section class="content" id="featured-projects">
+    <h1>Featured Projects</h1>
+    <div class="featured-projects">
+      <div class="featured-project" data-category="web">
+        <div class="project-image">
+          <img src="images/project1.jpg" alt="Smart Retail Dashboard">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i> Live Demo</a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Web Development</div>
+          <h3>Smart Retail Dashboard</h3>
+          <p>A comprehensive analytics dashboard for retail businesses to track sales, inventory, and customer behavior in real-time.</p>
+          <div class="project-tech">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">MongoDB</span>
+            <span class="tech-tag">AWS</span>
+          </div>
+          <div class="project-results">
+            <div class="result-item">
+              <strong>300%</strong> increase in sales tracking efficiency
+            </div>
+            <div class="result-item">
+              <strong>50%</strong> reduction in inventory costs
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-project" data-category="design">
+        <div class="project-image">
+          <img src="images/project3.jpg" alt="Banking App Design">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i> Live Demo</a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">UI/UX Design</div>
+          <h3>Banking App Design</h3>
+          <p>Modern and secure banking application interface design with focus on user experience and accessibility.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Figma</span>
+            <span class="tech-tag">Adobe XD</span>
+            <span class="tech-tag">Prototyping</span>
+            <span class="tech-tag">User Research</span>
+          </div>
+          <div class="project-results">
+            <div class="result-item">
+              <strong>85%</strong> user satisfaction rate
+            </div>
+            <div class="result-item">
+              <strong>60%</strong> faster transaction completion
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-project" data-category="cloud">
+        <div class="project-image">
+          <img src="images/project6.jpg" alt="Cloud Migration Suite">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i> Live Demo</a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Cloud Solutions</div>
+          <h3>Cloud Migration Suite</h3>
+          <p>Complete infrastructure migration to AWS with automated deployment, monitoring, and scaling capabilities.</p>
+          <div class="project-tech">
+            <span class="tech-tag">AWS</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Kubernetes</span>
+            <span class="tech-tag">Terraform</span>
+          </div>
+          <div class="project-results">
+            <div class="result-item">
+              <strong>99.9%</strong> uptime achieved
+            </div>
+            <div class="result-item">
+              <strong>40%</strong> cost reduction
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-project" data-category="cybersecurity">
+        <div class="project-image">
+          <img src="images/project11.jpg" alt="Enterprise Security Suite">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i> Live Demo</a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Cybersecurity</div>
+          <h3>Enterprise Security Suite</h3>
+          <p>Comprehensive security platform providing threat detection, vulnerability assessment, and incident response capabilities for enterprise environments.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">SIEM</span>
+            <span class="tech-tag">Machine Learning</span>
+            <span class="tech-tag">AWS Security</span>
+          </div>
+          <div class="project-results">
+            <div class="result-item">
+              <strong>99.8%</strong> threat detection accuracy
+            </div>
+            <div class="result-item">
+              <strong>75%</strong> faster incident response
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT GRID -->
+  <section class="content">
+    <h1>All Projects</h1>
+    <div class="portfolio-grid">
+      <div class="project-card" data-category="web">
+        <div class="project-image">
+          <img src="images/project4.png" alt="E-commerce Platform">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i></a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-category">Web Development</div>
+          <h3>E-commerce Platform</h3>
+          <p>Full-featured online store with payment integration and inventory management.</p>
+          <div class="project-tech">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Stripe</span>
+            <span class="tech-tag">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="design">
+        <div class="project-image">
+          <img src="images/project5.png" alt="Banking App Design">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i></a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-category">UI/UX Design</div>
+          <h3>Banking App Design</h3>
+          <p>Modern and secure banking application interface design.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Figma</span>
+            <span class="tech-tag">Adobe XD</span>
+            <span class="tech-tag">Prototyping</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="cloud">
+        <div class="project-image">
+          <img src="images/project6.jpg" alt="Cloud Migration">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i></a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-category">Cloud Solutions</div>
+          <h3>Cloud Migration</h3>
+          <p>Complete infrastructure migration to AWS with 99.9% uptime.</p>
+          <div class="project-tech">
+            <span class="tech-tag">AWS</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Kubernetes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="web">
+        <div class="project-image">
+          <img src="images/project7.png" alt="Healthcare Portal">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i></a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-category">Web Development</div>
+          <h3>Healthcare Portal</h3>
+          <p>HIPAA-compliant patient management system for healthcare providers.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Vue.js</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">HIPAA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional UI/UX Design Project -->
+      <div class="project-card" data-category="design">
+        <div class="project-image">
+          <img src="images/project8.jpg" alt="E-learning Platform Design">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i></a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-category">UI/UX Design</div>
+          <h3>E-learning Platform Design</h3>
+          <p>Intuitive learning management system interface with interactive course modules and progress tracking.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Figma</span>
+            <span class="tech-tag">Adobe XD</span>
+            <span class="tech-tag">User Testing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Cloud Solutions Project -->
+      <div class="project-card" data-category="cloud">
+        <div class="project-image">
+          <img src="images/project9.jpg" alt="Multi-Cloud Infrastructure">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i></a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-category">Cloud Solutions</div>
+          <h3>Multi-Cloud Infrastructure</h3>
+          <p>Hybrid cloud solution integrating AWS and Azure with automated failover and disaster recovery.</p>
+          <div class="project-tech">
+            <span class="tech-tag">AWS</span>
+            <span class="tech-tag">Azure</span>
+            <span class="tech-tag">Terraform</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cybersecurity Project -->
+      <div class="project-card" data-category="cybersecurity">
+        <div class="project-image">
+          <img src="images/project10.jpg" alt="Security Audit Tool">
+          <div class="project-overlay">
+            <div class="project-links">
+              <a href="https://your-project-demo.com" class="project-link"><i class="fa-solid fa-external-link-alt"></i></a>
+              <a href="https://github.com/yourusername/your-project" class="project-link"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-category">Cybersecurity</div>
+          <h3>Security Audit Tool</h3>
+          <p>Automated security assessment tool for identifying vulnerabilities and compliance issues.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">OWASP</span>
+            <span class="tech-tag">Penetration Testing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT TESTIMONIALS -->
+  <section class="content">
+    <h1>What Our Clients Say</h1>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <div class="testimonial-content">
+          <p>"CodeNova delivered an exceptional e-commerce platform that increased our online sales by 200%. Their attention to detail and technical expertise exceeded our expectations."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-info">
+            <h4>Sarah Johnson</h4>
+            <p>CEO, RetailTech Solutions</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-content">
+          <p>"The mobile app they developed for our healthcare practice has streamlined our patient management process. Highly professional team with excellent communication."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-info">
+            <h4>Dr. Michael Chen</h4>
+            <p>Medical Director, HealthPlus Clinic</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-content">
+          <p>"Outstanding cloud migration project. CodeNova helped us reduce infrastructure costs by 40% while improving performance and reliability."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-info">
+            <h4>Jennifer Martinez</h4>
+            <p>CTO, FinanceCorp</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRY FOCUS -->
+  <section class="content">
+    <h1>Industries We Serve</h1>
+    <div class="industries-grid">
+      <div class="industry-card">
+        <i class="fa-solid fa-heart-pulse fa-2x" style="color:#0078ff;"></i>
+        <h3>Healthcare</h3>
+        <p>HIPAA-compliant solutions for hospitals, clinics, and medical practices.</p>
+        <div class="industry-projects">12 Projects</div>
+      </div>
+      <div class="industry-card">
+        <i class="fa-solid fa-shopping-cart fa-2x" style="color:#0078ff;"></i>
+        <h3>E-commerce</h3>
+        <p>Online stores and marketplaces with secure payment processing.</p>
+        <div class="industry-projects">18 Projects</div>
+      </div>
+      <div class="industry-card">
+        <i class="fa-solid fa-graduation-cap fa-2x" style="color:#0078ff;"></i>
+        <h3>Education</h3>
+        <p>Learning management systems and educational platforms.</p>
+        <div class="industry-projects">8 Projects</div>
+      </div>
+      <div class="industry-card">
+        <i class="fa-solid fa-building fa-2x" style="color:#0078ff;"></i>
+        <h3>Real Estate</h3>
+        <p>Property management systems and real estate platforms.</p>
+        <div class="industry-projects">6 Projects</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="content-section">
+    <div class="content-simplify">
+    <h1>Ready to Start Your Project?</h1>
+    <p>Let's create something amazing together. Get in touch to discuss your project ideas.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="btn">Start Your Project</a>
+      <a href="services.html" class="btn">View Our Services</a>
+    </div>
+  </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 CodeNova | Innovate. Build. Scale.</p>
+    <div class="social-icons">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-linkedin"></i>
+      <i class="fa-brands fa-twitter"></i>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <div class="to-top">&#8679;</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

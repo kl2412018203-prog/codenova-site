@@ -1,0 +1,9 @@
+{
+    "autoDeleteDays": 90,
+    "emailNotifications": true,
+    "refreshRate": 30,
+    "itemsPerPage": 10,
+    "autoArchiveDays": 30,
+    "autoMarkAsRead": true,
+    "notificationSound": true
+}

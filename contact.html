@@ -1,0 +1,310 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | CodeNova</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/c0a2bf1066.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+      <!-- LOADING SCREEN -->
+  <div id="preloader">
+    <div class="loader-wrapper">
+      <div class="loader"></div>
+      <h2>Loading <span>CodeNova...</span></h2>
+    </div>
+  </div>
+
+      <!-- HEADER -->
+  <header>
+    <a href="index.html" class="logo">CodeNova</a>
+    <div class="menu-toggle">☰</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="admin.php" class="admin-link" title="Admin Login"><i class="fa-solid fa-shield-alt"></i> Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text slide-left" style="transition-delay:0.2s;">
+      <h1>Get In Touch</h1>
+      <p>Ready to bring your ideas to life? Let's start the conversation and create something amazing together.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT INFORMATION -->
+  <section class="content">
+    <h1>Get In Touch</h1>
+    <p>Ready to start your next project? We're here to help bring your ideas to life. Choose the best way to reach us.</p>
+    
+    <div class="contact-info-grid">
+      <div class="contact-card">
+        <i class="fa-solid fa-map-marker-alt fa-2x" style="color:#0078ff;"></i>
+        <h3>Visit Our Office</h3>
+        <p>123 Innovation Street<br>Tech District, City 12345<br>United States</p>
+        <a href="#" class="contact-link">Get Directions <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      
+      <div class="contact-card">
+        <i class="fa-solid fa-phone fa-2x" style="color:#0078ff;"></i>
+        <h3>Call Us</h3>
+        <p>+1 (555) 123-4567<br>+1 (555) 987-6543<br>Mon-Fri: 9AM-6PM EST</p>
+        <a href="tel:+15551234567" class="contact-link">Call Now <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      
+      <div class="contact-card">
+        <i class="fa-solid fa-envelope fa-2x" style="color:#0078ff;"></i>
+        <h3>Email Us</h3>
+        <p>hello@codenova.com<br>support@codenova.com<br>projects@codenova.com</p>
+        <a href="mailto:hello@codenova.com" class="contact-link">Send Email <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      
+      <div class="contact-card">
+        <i class="fa-solid fa-clock fa-2x" style="color:#0078ff;"></i>
+        <h3>Response Time</h3>
+        <p>General Inquiries: 24 hours<br>Project Quotes: 48 hours<br>Support: 4 hours</p>
+        <a href="#contact-form" class="contact-link">Submit Request <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="content" id="contact-form">
+    <h1>Send Us a Message</h1>
+    <p>Tell us about your project and we'll get back to you with a detailed proposal.</p>
+    
+        <div class="form-container">
+      <form class="contact-form" action="contact.php" method="POST" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" placeholder="Your company name">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="project-type">Project Type *</label>
+            <select id="project-type" name="project-type" required>
+              <option value="">Select project type</option>
+              <option value="web-development">Web Development</option>
+              <option value="ui-ux-design">UI/UX Design</option>
+              <option value="cloud-solutions">Cloud Solutions</option>
+              <option value="cybersecurity">Cybersecurity</option>
+              <option value="consultation">Consultation</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Budget Range</label>
+            <select id="budget" name="budget">
+              <option value="">Select budget range</option>
+              <option value="under-5k">Under $5,000</option>
+              <option value="5k-15k">$5,000 - $15,000</option>
+              <option value="15k-50k">$15,000 - $50,000</option>
+              <option value="50k-plus">$50,000+</option>
+              <option value="discuss">Let's discuss</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="timeline">Project Timeline</label>
+          <select id="timeline" name="timeline">
+            <option value="">Select timeline</option>
+            <option value="asap">ASAP</option>
+            <option value="1-month">Within 1 month</option>
+            <option value="3-months">Within 3 months</option>
+            <option value="6-months">Within 6 months</option>
+            <option value="flexible">Flexible</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Project Details *</label>
+          <textarea id="message" name="message" placeholder="Describe your project, goals, and any specific requirements..." rows="6" required></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="files">Attach Files (Optional)</label>
+          <input type="file" id="files" name="files[]" multiple accept=".pdf,.doc,.docx,.jpg,.png,.gif">
+          <small>Upload project briefs, mockups, or reference materials (Max 10MB)</small>
+        </div>
+        
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="newsletter" name="newsletter">
+          <label for="newsletter">Subscribe to our newsletter for tech insights and updates</label>
+        </div>
+        
+        <button type="submit" class="btn btn-large">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TEAM CONTACT -->
+  <section class="content">
+    <h1>Meet Our Team</h1>
+    <p>Connect directly with our experts for specialized assistance.</p>
+    
+    <div class="team-contact-grid">
+      <div class="team-contact-card">
+        <div class="team-avatar">
+          <img src="images/danial.jpg" alt="Danial - Lead Developer">
+        </div>
+        <h3>Danial Ibrahimshah</h3>
+        <p class="team-role">Chief of Executive (CEO)</p>
+        <p class="team-specialty">Full-Stack Development, Cloud Architecture</p>
+        <div class="team-contact-info">
+          <a href="mailto:danial@codenova.com" class="team-link"><i class="fa-solid fa-envelope"></i> danial@codenova.com</a>
+          <a href="tel:+15551234568" class="team-link"><i class="fa-solid fa-phone"></i> +1 (555) 123-4568</a>
+        </div>
+        <div class="availability-status busy">Busy</div>
+      </div>
+      
+      <div class="team-contact-card">
+        <div class="team-avatar">
+          <img src="images/emily.jpg" alt="Emily - UI/UX Designer">
+        </div>
+        <h3>Emily Johnson</h3>
+        <p class="team-role">COO/Senior UI/UX Designer</p>
+        <p class="team-specialty">User Experience, Visual Design, Prototyping</p>
+        <div class="team-contact-info">
+          <a href="mailto:emily@codenova.com" class="team-link"><i class="fa-solid fa-envelope"></i> emily@codenova.com</a>
+          <a href="tel:+15551234569" class="team-link"><i class="fa-solid fa-phone"></i> +1 (555) 123-4569</a>
+        </div>
+        <div class="availability-status available">Available</div>
+      </div>
+      
+      <div class="team-contact-card">
+        <div class="team-avatar">
+          <img src="images/hakimi.jpg" alt="Hakimi - Security Specialist">
+        </div>
+        <h3>Ryan Hakimi</h3>
+        <p class="team-role">Founder/Cybersecurity Specialist</p>
+        <p class="team-specialty">Security Audits, Penetration Testing, Compliance</p>
+        <div class="team-contact-info">
+          <a href="mailto:hakimi@codenova.com" class="team-link"><i class="fa-solid fa-envelope"></i> hakimi@codenova.com</a>
+          <a href="tel:+15551234570" class="team-link"><i class="fa-solid fa-phone"></i> +1 (555) 123-4570</a>
+        </div>
+        <div class="availability-status available">Available</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="content">
+    <h1>Frequently Asked Questions</h1>
+    <p>Find answers to common questions about our services and process.</p>
+    
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>How long does a typical project take?</h3>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Project timelines vary based on complexity. Simple websites take 2-4 weeks, while complex applications can take 3-6 months. We provide detailed timelines during our initial consultation.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>What's included in your development process?</h3>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Our process includes: Discovery & Planning, Design & Prototyping, Development & Testing, Deployment & Launch, and Ongoing Support. We keep you updated at every stage.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Do you provide ongoing support after project completion?</h3>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Yes! We offer various support packages including bug fixes, updates, maintenance, and feature additions. Our support team is available 24/7 for critical issues.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>What technologies do you work with?</h3>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We work with modern technologies including React, Vue.js, Node.js, Python, AWS, Azure, Docker, Kubernetes, and more. We choose the best tech stack for your specific needs.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>How do you handle project communication?</h3>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We use project management tools, regular video calls, and detailed progress reports. You'll have a dedicated project manager and direct access to the development team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY CONTACT -->
+  <section class="content emergency-section">
+    <div class="emergency-card">
+      <i class="fa-solid fa-exclamation-triangle fa-3x" style="color:#ff6b6b;"></i>
+      <h2>Emergency Support</h2>
+      <p>Need immediate assistance with a critical issue? Our emergency support team is available 24/7.</p>
+      <div class="emergency-contacts">
+        <a href="tel:+15551234571" class="emergency-btn">
+          <i class="fa-solid fa-phone"></i> Emergency Hotline: +1 (555) 123-4571
+        </a>
+        <a href="mailto:emergency@codenova.com" class="emergency-btn">
+          <i class="fa-solid fa-envelope"></i> emergency@codenova.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 CodeNova | Innovate. Build. Scale.</p>
+    <div class="social-icons">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-linkedin"></i>
+      <i class="fa-brands fa-twitter"></i>
+    </div>
+  </footer>
+
+      <!-- BACK TO TOP BUTTON -->
+  <div class="to-top">&#8679;</div>
+  
+  <script src="script.js"></script>
+</body>
+</html>

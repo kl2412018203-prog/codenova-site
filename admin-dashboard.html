@@ -1,0 +1,1765 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | CodeNova</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/c0a2bf1066.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .admin-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .admin-header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .admin-header h1 {
+      color: white;
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .admin-header p {
+      margin: 0.5rem 0 0 0;
+      opacity: 0.9;
+    }
+
+    .admin-header-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .admin-btn {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .admin-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .admin-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem 2rem;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2rem;
+    }
+
+    .admin-sidebar {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      height: fit-content;
+      position: sticky;
+      top: 2rem;
+    }
+
+    .admin-sidebar h2 {
+      color: #333;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .admin-stat-card {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .admin-stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .admin-stat-card h3 {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .admin-stat-card .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #667eea;
+    }
+
+    .admin-main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .admin-section {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .admin-section h2 {
+      color: #333;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .settings-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .setting-item {
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .setting-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .setting-item h3 {
+      color: #333;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .setting-item p {
+      color: #666;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .setting-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .setting-controls label {
+      color: #333;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .setting-input {
+      padding: 0.5rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 150px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .setting-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.4s;
+      border-radius: 34px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .toggle-slider {
+      background-color: #667eea;
+    }
+
+    input:checked + .toggle-slider:before {
+      transform: translateX(26px);
+    }
+
+    .admin-table-container {
+      overflow-x: auto;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .admin-table th {
+      background: #f8f9fa;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .admin-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .admin-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .status-badge:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .status-new {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+
+    .status-read {
+      background: #f3e5f5;
+      color: #7b1fa2;
+    }
+
+    .status-archived {
+      background: #eceff1;
+      color: #546e7a;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .btn-view {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-view:hover {
+      background: #5568d3;
+      transform: translateY(-1px);
+    }
+
+    .btn-delete {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #c82333;
+      transform: translateY(-1px);
+    }
+
+    .btn-save {
+      background: #28a745;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-save:hover {
+      background: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+    }
+
+    .btn-run {
+      background: #ffc107;
+      color: #333;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-run:hover {
+      background: #e0a800;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+    }
+
+    .btn-run:disabled,
+    .btn-save:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .alert {
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .admin-no-submissions {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+    }
+
+    .admin-no-submissions i {
+      font-size: 3rem;
+      color: #ddd;
+      margin-bottom: 1rem;
+    }
+
+    .admin-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .admin-modal.active {
+      display: flex;
+    }
+
+    .admin-modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+
+    .admin-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+      transition: color 0.3s;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-modal-close:hover {
+      color: #333;
+    }
+
+    .settings-actions {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .pagination {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Search and Filter Styles */
+    .submissions-toolbar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #666;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-select {
+      padding: 0.75rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: 'Poppins', sans-serif;
+      background: white;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .export-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-export {
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-export-csv {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-export-csv:hover {
+      background: #218838;
+      transform: translateY(-2px);
+    }
+
+    .btn-export-json {
+      background: #17a2b8;
+      color: white;
+    }
+
+    .btn-export-json:hover {
+      background: #138496;
+      transform: translateY(-2px);
+    }
+
+    /* Bulk Actions Styles */
+    .bulk-actions-bar {
+      display: none;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .bulk-actions-bar.active {
+      display: flex;
+    }
+
+    .bulk-actions-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .bulk-actions-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-bulk {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-bulk-archive {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-bulk-archive:hover {
+      background: #5a6268;
+    }
+
+    .btn-bulk-delete {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-bulk-delete:hover {
+      background: #c82333;
+    }
+
+    .checkbox-cell {
+      width: 40px;
+      text-align: center;
+    }
+
+    .checkbox-cell input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .select-all-checkbox {
+      margin: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .admin-container {
+        grid-template-columns: 1fr;
+        padding: 0 1rem 2rem;
+      }
+
+      .admin-sidebar {
+        position: static;
+      }
+
+      .admin-header {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .admin-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .admin-section {
+        padding: 1.5rem;
+      }
+
+      .admin-section h2 {
+        font-size: 1.5rem;
+      }
+
+      .admin-table {
+        font-size: 0.85rem;
+      }
+
+      .admin-table th,
+      .admin-table td {
+        padding: 0.75rem 0.5rem;
+      }
+
+      .settings-actions {
+        flex-direction: column;
+      }
+
+      .settings-actions button {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .setting-controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .setting-input {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .admin-header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .admin-header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .admin-btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <?php
+  session_start();
+  // Check if user is logged in, if not redirect to login
+  if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+    header('Location: admin.php');
+    exit;
+  }
+  ?>
+  <!-- LOADING SCREEN -->
+  <div id="preloader">
+    <div class="loader-wrapper">
+      <div class="loader"></div>
+      <h2>Loading <span>Admin Dashboard...</span></h2>
+    </div>
+  </div>
+
+  <div class="admin-header">
+    <div class="admin-header-content">
+      <div>
+        <h1><i class="fa-solid fa-shield-alt"></i> Admin Dashboard</h1>
+        <p>Welcome, <span id="adminUsername"><?php echo htmlspecialchars($_SESSION['admin_username'] ?? 'Admin'); ?></span></p>
+      </div>
+      <div class="admin-header-actions">
+        <a href="index.html" class="admin-btn">
+          <i class="fa-solid fa-home"></i> Website
+        </a>
+        <a href="logout.php" class="admin-btn" id="logoutBtn">
+          <i class="fa-solid fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-container">
+    <!-- Sidebar with Statistics -->
+    <div class="admin-sidebar">
+      <h2><i class="fa-solid fa-chart-bar"></i> Statistics</h2>
+      <div id="statsContainer">
+        <div class="admin-stat-card">
+          <h3>Total</h3>
+          <div class="stat-number" id="statTotal">0</div>
+        </div>
+        <div class="admin-stat-card">
+          <h3>New</h3>
+          <div class="stat-number" style="color: #1976d2;" id="statNew">0</div>
+        </div>
+        <div class="admin-stat-card">
+          <h3>Read</h3>
+          <div class="stat-number" style="color: #7b1fa2;" id="statRead">0</div>
+        </div>
+        <div class="admin-stat-card">
+          <h3>Archived</h3>
+          <div class="stat-number" style="color: #546e7a;" id="statArchived">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main-content">
+      <!-- Settings Section -->
+      <div class="admin-section">
+        <h2><i class="fa-solid fa-cog"></i> Admin Settings & Optimizations</h2>
+        <div id="alertContainer"></div>
+        
+        <div class="settings-grid">
+          <!-- Setting 1: Auto-Delete Old Submissions -->
+          <div class="setting-item">
+            <h3><i class="fa-solid fa-trash-alt"></i> Auto-Delete Old Submissions</h3>
+            <p>Automatically delete archived submissions older than the specified number of days to keep your database clean and optimized.</p>
+            <div class="setting-controls">
+              <label>Delete after (days):</label>
+              <input type="number" id="autoDeleteDays" class="setting-input" min="1" max="365" value="90">
+              <span style="color: #666; font-size: 0.9rem;">Default: 90 days</span>
+            </div>
+          </div>
+
+          <!-- Setting 2: Email Notifications -->
+          <div class="setting-item">
+            <h3><i class="fa-solid fa-bell"></i> Email Notifications</h3>
+            <p>Receive email alerts when new contact form submissions are received. Stay updated on all incoming inquiries.</p>
+            <div class="setting-controls">
+              <label class="toggle-switch">
+                <input type="checkbox" id="emailNotifications" checked>
+                <span class="toggle-slider"></span>
+              </label>
+              <span style="color: #666; font-size: 0.9rem;" id="emailStatus">Enabled</span>
+            </div>
+          </div>
+
+          <!-- Setting 3: Dashboard Refresh Rate -->
+          <div class="setting-item">
+            <h3><i class="fa-solid fa-sync-alt"></i> Dashboard Auto-Refresh</h3>
+            <p>Automatically refresh the dashboard at specified intervals to see new submissions without manual refresh.</p>
+            <div class="setting-controls">
+              <label>Refresh every (seconds):</label>
+              <input type="number" id="refreshRate" class="setting-input" min="10" max="300" value="30">
+              <span style="color: #666; font-size: 0.9rem;">Default: 30 seconds</span>
+            </div>
+          </div>
+
+          <!-- Setting 4: Items Per Page -->
+          <div class="setting-item">
+            <h3><i class="fa-solid fa-list"></i> Items Per Page</h3>
+            <p>Control how many submissions are displayed per page. Adjust based on your screen size and preference.</p>
+            <div class="setting-controls">
+              <label>Items per page:</label>
+              <input type="number" id="itemsPerPage" class="setting-input" min="5" max="50" value="10">
+              <span style="color: #666; font-size: 0.9rem;">Default: 10 items</span>
+            </div>
+          </div>
+
+          <!-- Setting 5: Auto-Archive Read Submissions -->
+          <div class="setting-item">
+            <h3><i class="fa-solid fa-archive"></i> Auto-Archive Read Submissions</h3>
+            <p>Automatically archive read submissions after a specified number of days to keep your dashboard organized.</p>
+            <div class="setting-controls">
+              <label>Archive after (days):</label>
+              <input type="number" id="autoArchiveDays" class="setting-input" min="1" max="365" value="30">
+              <span style="color: #666; font-size: 0.9rem;">Default: 30 days</span>
+            </div>
+          </div>
+
+          <!-- Setting 6: Auto-Mark as Read on View -->
+          <div class="setting-item">
+            <h3><i class="fa-solid fa-eye"></i> Auto-Mark as Read on View</h3>
+            <p>Automatically mark submissions as "read" when you view their details. Helps track which submissions you've already reviewed.</p>
+            <div class="setting-controls">
+              <label class="toggle-switch">
+                <input type="checkbox" id="autoMarkAsRead">
+                <span class="toggle-slider"></span>
+              </label>
+              <span style="color: #666; font-size: 0.9rem;" id="autoMarkAsReadStatus">Enabled</span>
+            </div>
+          </div>
+
+          <!-- Setting 7: Notification Sound for New Submissions -->
+          <div class="setting-item">
+            <h3><i class="fa-solid fa-volume-up"></i> Notification Sound for New Submissions</h3>
+            <p>Play an audio alert when new submissions arrive. Useful for staying notified while working on other tasks.</p>
+            <div class="setting-controls">
+              <label class="toggle-switch">
+                <input type="checkbox" id="notificationSound">
+                <span class="toggle-slider"></span>
+              </label>
+              <span style="color: #666; font-size: 0.9rem;" id="notificationSoundStatus">Disabled</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn-run" onclick="runCleanup()">
+            <i class="fa-solid fa-broom"></i> Run Cleanup Now
+          </button>
+          <button class="btn-save" onclick="saveSettings()">
+            <i class="fa-solid fa-save"></i> Save Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Submissions Section -->
+      <div class="admin-section">
+        <h2><i class="fa-solid fa-inbox"></i> Contact Form Submissions</h2>
+        
+        <!-- Feature 1: Search & Filter Toolbar -->
+        <div class="submissions-toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search by name, email, or message..." oninput="filterSubmissions()">
+          </div>
+          <div class="filter-group">
+            <select class="filter-select" id="statusFilter" onchange="filterSubmissions()">
+              <option value="all">All Status</option>
+              <option value="new">New</option>
+              <option value="read">Read</option>
+              <option value="archived">Archived</option>
+            </select>
+            <select class="filter-select" id="projectTypeFilter" onchange="filterSubmissions()">
+              <option value="all">All Project Types</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Mobile App">Mobile App</option>
+              <option value="Cloud Solutions">Cloud Solutions</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+            </select>
+          </div>
+          <!-- Feature 2: Export Buttons -->
+          <div class="export-buttons">
+            <button class="btn-export btn-export-csv" onclick="exportSubmissions('csv')">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </button>
+            <button class="btn-export btn-export-json" onclick="exportSubmissions('json')">
+              <i class="fa-solid fa-file-code"></i> Export JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Feature 3: Bulk Actions Bar -->
+        <div class="bulk-actions-bar" id="bulkActionsBar">
+          <div class="bulk-actions-info">
+            <i class="fa-solid fa-check-circle"></i>
+            <span id="selectedCount">0</span> submission(s) selected
+          </div>
+          <div class="bulk-actions-buttons">
+            <button class="btn-bulk btn-bulk-archive" onclick="bulkAction('archive')">
+              <i class="fa-solid fa-archive"></i> Archive Selected
+            </button>
+            <button class="btn-bulk btn-bulk-delete" onclick="bulkAction('delete')">
+              <i class="fa-solid fa-trash"></i> Delete Selected
+            </button>
+            <button class="btn-small btn-view" onclick="clearSelection()">
+              <i class="fa-solid fa-times"></i> Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-table-container">
+          <div id="submissionsContainer">
+            <div class="admin-no-submissions">
+              <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: #667eea; margin-bottom: 1rem;"></i>
+              <p>Loading submissions...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for viewing submission details -->
+  <div id="submissionModal" class="admin-modal">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h2>Submission Details</h2>
+        <button class="admin-modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="submissionDetails"></div>
+    </div>
+  </div>
+
+  <script>
+    // Demo data storage (using localStorage for persistence)
+    let submissions = [];
+    let filteredSubmissions = [];
+    let selectedSubmissions = new Set();
+    let refreshInterval;
+    let currentPage = 1;
+    let itemsPerPage = 10;
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load data from PHP backend
+      loadSettings();
+      loadSubmissions();
+      updateStats();
+      // Initialize filtered submissions to all submissions
+      filteredSubmissions = [];
+      filterSubmissions(); // Initialize filter
+    });
+
+    // Load submissions from PHP backend
+    async function loadSubmissions() {
+      try {
+        const response = await fetch('admin-dashboard.php?api=submissions');
+        if (!response.ok) {
+          throw new Error('Failed to load submissions');
+        }
+        submissions = await response.json();
+        displaySubmissions();
+      } catch (error) {
+        console.error('Error loading submissions:', error);
+        document.getElementById('submissionsContainer').innerHTML = 
+          '<div class="admin-no-submissions"><p>Error loading submissions. Please refresh the page.</p></div>';
+      }
+    }
+
+    // Save submissions is not needed - handled by PHP backend
+    function saveSubmissions() {
+      // This function is kept for compatibility but data is saved via API calls
+      updateStats();
+    }
+
+    // Load settings from PHP backend
+    async function loadSettings() {
+      try {
+        const response = await fetch('admin-dashboard.php?api=settings');
+        if (!response.ok) {
+          throw new Error('Failed to load settings');
+        }
+        const settings = await response.json();
+        
+        document.getElementById('autoDeleteDays').value = settings.autoDeleteDays || 90;
+        document.getElementById('emailNotifications').checked = settings.emailNotifications !== false;
+        document.getElementById('refreshRate').value = settings.refreshRate || 30;
+        document.getElementById('itemsPerPage').value = settings.itemsPerPage || 10;
+        document.getElementById('autoArchiveDays').value = settings.autoArchiveDays || 30;
+        document.getElementById('autoMarkAsRead').checked = settings.autoMarkAsRead !== false;
+        document.getElementById('notificationSound').checked = settings.notificationSound === true;
+        
+        itemsPerPage = settings.itemsPerPage || 10;
+        updateEmailStatus();
+        updateAutoMarkAsReadStatus();
+        updateNotificationSoundStatus();
+        setupAutoRefresh(settings.refreshRate || 30);
+      } catch (error) {
+        console.error('Error loading settings:', error);
+        // Use defaults if loading fails
+        updateEmailStatus();
+        updateAutoMarkAsReadStatus();
+        updateNotificationSoundStatus();
+        setupAutoRefresh(30);
+      }
+    }
+
+    // Save settings via PHP backend
+    async function saveSettings() {
+      const settings = {
+        action: 'update_settings',
+        autoDeleteDays: parseInt(document.getElementById('autoDeleteDays').value),
+        emailNotifications: document.getElementById('emailNotifications').checked,
+        refreshRate: parseInt(document.getElementById('refreshRate').value),
+        itemsPerPage: parseInt(document.getElementById('itemsPerPage').value),
+        autoArchiveDays: parseInt(document.getElementById('autoArchiveDays').value),
+        autoMarkAsRead: document.getElementById('autoMarkAsRead').checked,
+        notificationSound: document.getElementById('notificationSound').checked
+      };
+
+      const formData = new URLSearchParams();
+      Object.keys(settings).forEach(key => {
+        formData.append(key, settings[key]);
+      });
+
+      try {
+        const response = await fetch('admin-dashboard.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          itemsPerPage = settings.itemsPerPage;
+          setupAutoRefresh(settings.refreshRate);
+          showAlert(result.message || 'Settings saved successfully!', 'success');
+          displaySubmissions();
+        } else {
+          showAlert('Error saving settings', 'error');
+        }
+      } catch (error) {
+        console.error('Error saving settings:', error);
+        showAlert('Error saving settings', 'error');
+      }
+    }
+
+    // Run cleanup via PHP backend
+    async function runCleanup() {
+      if (!confirm('This will delete old archived submissions and archive old read submissions. Continue?')) {
+        return;
+      }
+
+      const formData = new URLSearchParams();
+      formData.append('action', 'run_cleanup');
+
+      try {
+        const response = await fetch('admin-dashboard.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showAlert(result.message, 'success');
+          loadStats();
+          loadSubmissions();
+        } else {
+          showAlert('Error running cleanup', 'error');
+        }
+      } catch (error) {
+        console.error('Error running cleanup:', error);
+        showAlert('Error running cleanup', 'error');
+      }
+    }
+
+    // Update statistics from PHP backend
+    async function updateStats() {
+      try {
+        const response = await fetch('admin-dashboard.php?api=stats');
+        if (!response.ok) {
+          throw new Error('Failed to load stats');
+        }
+        const stats = await response.json();
+        
+        document.getElementById('statTotal').textContent = stats.total || 0;
+        document.getElementById('statNew').textContent = stats.new || 0;
+        document.getElementById('statRead').textContent = stats.read || 0;
+        document.getElementById('statArchived').textContent = stats.archived || 0;
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    // Display submissions
+    function displaySubmissions() {
+      const container = document.getElementById('submissionsContainer');
+      
+      // Check if filters are active
+      const searchTerm = document.getElementById('searchInput')?.value.trim() || '';
+      const statusFilter = document.getElementById('statusFilter')?.value || 'all';
+      const projectTypeFilter = document.getElementById('projectTypeFilter')?.value || 'all';
+      const hasActiveFilters = searchTerm || statusFilter !== 'all' || projectTypeFilter !== 'all';
+      
+      const displaySubs = hasActiveFilters && filteredSubmissions.length >= 0 ? filteredSubmissions : submissions;
+      
+      if (submissions.length === 0) {
+        container.innerHTML = `
+          <div class="admin-no-submissions">
+            <i class="fa-solid fa-inbox"></i>
+            <h3>No submissions yet</h3>
+            <p>Contact form submissions will appear here.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      if (displaySubs.length === 0) {
+        container.innerHTML = `
+          <div class="admin-no-submissions">
+            <i class="fa-solid fa-search"></i>
+            <h3>No submissions match your filters</h3>
+            <p>Try adjusting your search or filter criteria.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const paginatedSubmissions = displaySubs.slice(start, end);
+      const totalPages = Math.ceil(displaySubs.length / itemsPerPage);
+
+      let html = `
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th class="checkbox-cell">
+                <input type="checkbox" class="select-all-checkbox" onchange="toggleSelectAll(this.checked)">
+              </th>
+              <th>Date & Time</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Project Type</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      paginatedSubmissions.forEach(sub => {
+        const statusClass = `status-${sub.status}`;
+        const isSelected = selectedSubmissions.has(sub.id);
+        html += `
+          <tr>
+            <td class="checkbox-cell">
+              <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelection('${sub.id}', this.checked)">
+            </td>
+            <td>${escapeHtml(sub.timestamp || sub.submitted_at || 'N/A')}</td>
+            <td>${escapeHtml(sub.name)}</td>
+            <td>${escapeHtml(sub.email)}</td>
+            <td>${escapeHtml(sub.project_type)}</td>
+            <td>
+              <select class="status-badge ${statusClass}" onchange="updateStatus('${sub.id}', this.value)">
+                <option value="new" ${sub.status === 'new' ? 'selected' : ''}>New</option>
+                <option value="read" ${sub.status === 'read' ? 'selected' : ''}>Read</option>
+                <option value="archived" ${sub.status === 'archived' ? 'selected' : ''}>Archived</option>
+              </select>
+            </td>
+            <td>
+              <div class="admin-actions">
+                <button class="btn-small btn-view" onclick="viewSubmission('${sub.id}')">
+                  <i class="fa-solid fa-eye"></i> View
+                </button>
+                <button class="btn-small btn-delete" onclick="deleteSubmission('${sub.id}')">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      html += '</tbody></table>';
+
+      // Add pagination
+      if (totalPages > 1) {
+        html += `
+          <div class="pagination">
+            <button class="btn-small btn-view" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+              <i class="fa-solid fa-chevron-left"></i> Previous
+            </button>
+            <span>Page ${currentPage} of ${totalPages}</span>
+            <button class="btn-small btn-view" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+              Next <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Update status via PHP backend
+    async function updateStatus(submissionId, newStatus) {
+      const formData = new URLSearchParams();
+      formData.append('action', 'update_status');
+      formData.append('submission_id', submissionId);
+      formData.append('status', newStatus);
+
+      try {
+        const response = await fetch('admin-dashboard.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          loadStats();
+          loadSubmissions();
+        }
+      } catch (error) {
+        console.error('Error updating status:', error);
+        showAlert('Error updating status', 'error');
+      }
+    }
+
+    // Delete submission via PHP backend
+    async function deleteSubmission(submissionId) {
+      if (!confirm('Are you sure you want to delete this submission?')) {
+        return;
+      }
+
+      const formData = new URLSearchParams();
+      formData.append('action', 'delete');
+      formData.append('submission_id', submissionId);
+
+      try {
+        const response = await fetch('admin-dashboard.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showAlert(result.message, 'success');
+          loadStats();
+          loadSubmissions();
+        } else {
+          showAlert('Error deleting submission', 'error');
+        }
+      } catch (error) {
+        console.error('Error deleting submission:', error);
+        showAlert('Error deleting submission', 'error');
+      }
+    }
+
+    // View submission details
+    function viewSubmission(submissionId) {
+      const submission = submissions.find(s => s.id === submissionId);
+      if (!submission) return;
+
+      // Auto-mark as read if setting is enabled
+      fetch('admin-dashboard.php?api=settings')
+        .then(response => response.json())
+        .then(settings => {
+          if (settings.autoMarkAsRead !== false && submission.status === 'new') {
+            updateStatus(submission.id, 'read');
+          }
+        })
+        .catch(error => console.error('Error checking settings:', error));
+
+      const modal = document.getElementById('submissionModal');
+      const details = document.getElementById('submissionDetails');
+      
+      const statusClass = 'status-' + submission.status;
+      const statusBadge = `<span class="status-badge ${statusClass}">${submission.status.charAt(0).toUpperCase() + submission.status.slice(1)}</span>`;
+      
+      details.innerHTML = `
+        <div style="margin-bottom: 1.5rem;">
+          <strong>Status:</strong> ${statusBadge}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Date & Time:</strong> ${escapeHtml(submission.timestamp || submission.submitted_at || 'N/A')}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Name:</strong> ${escapeHtml(submission.name)}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Email:</strong> <a href="mailto:${escapeHtml(submission.email)}">${escapeHtml(submission.email)}</a>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Phone:</strong> ${submission.phone ? escapeHtml(submission.phone) : 'N/A'}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Company:</strong> ${submission.company ? escapeHtml(submission.company) : 'N/A'}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Project Type:</strong> ${escapeHtml(submission.project_type)}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Budget:</strong> ${submission.budget ? escapeHtml(submission.budget) : 'N/A'}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Timeline:</strong> ${submission.timeline ? escapeHtml(submission.timeline) : 'N/A'}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Newsletter:</strong> ${submission.newsletter}
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <strong>Message:</strong>
+          <div style="background: #f8f9fa; padding: 1rem; border-radius: 5px; margin-top: 0.5rem; white-space: pre-wrap;">${escapeHtml(submission.message)}</div>
+        </div>
+        ${submission.files && Array.isArray(submission.files) && submission.files.length > 0 ? `
+          <div style="margin-bottom: 1rem;">
+            <strong>Attached Files:</strong>
+            <ul style="margin-top: 0.5rem;">
+              ${submission.files.map(file => `<li><a href="uploads/${escapeHtml(file.trim())}" target="_blank"><i class="fa-solid fa-file"></i> ${escapeHtml(file.trim())}</a></li>`).join('')}
+            </ul>
+          </div>
+        ` : submission.files && typeof submission.files === 'string' && submission.files.trim() !== '' ? `
+          <div style="margin-bottom: 1rem;">
+            <strong>Attached Files:</strong>
+            <ul style="margin-top: 0.5rem;">
+              ${submission.files.split(',').map(file => `<li><a href="uploads/${escapeHtml(file.trim())}" target="_blank"><i class="fa-solid fa-file"></i> ${escapeHtml(file.trim())}</a></li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+      `;
+      
+      modal.classList.add('active');
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('submissionModal').classList.remove('active');
+    }
+
+    // Change page
+    function changePage(page) {
+      const searchTerm = document.getElementById('searchInput')?.value.trim() || '';
+      const statusFilter = document.getElementById('statusFilter')?.value || 'all';
+      const projectTypeFilter = document.getElementById('projectTypeFilter')?.value || 'all';
+      const hasActiveFilters = searchTerm || statusFilter !== 'all' || projectTypeFilter !== 'all';
+      const displaySubs = hasActiveFilters && filteredSubmissions.length >= 0 ? filteredSubmissions : submissions;
+      const totalPages = Math.ceil(displaySubs.length / itemsPerPage);
+      
+      if (page >= 1 && page <= totalPages) {
+        currentPage = page;
+        displaySubmissions();
+      }
+    }
+
+    // Setup auto-refresh
+    function setupAutoRefresh(seconds) {
+      if (refreshInterval) {
+        clearInterval(refreshInterval);
+      }
+      
+      let previousNewCount = 0;
+      refreshInterval = setInterval(() => {
+        updateStats();
+        loadSubmissions();
+        
+        // Check for new submissions and play sound if enabled
+        fetch('admin-dashboard.php?api=settings')
+          .then(response => response.json())
+          .then(settings => {
+            fetch('admin-dashboard.php?api=stats')
+              .then(response => response.json())
+              .then(stats => {
+                const currentNewCount = stats.new || 0;
+                if (settings.notificationSound && currentNewCount > previousNewCount) {
+                  playNotificationSound();
+                }
+                previousNewCount = currentNewCount;
+              })
+              .catch(error => console.error('Error checking stats:', error));
+          })
+          .catch(error => console.error('Error checking settings:', error));
+      }, seconds * 1000);
+    }
+
+    // Play notification sound
+    function playNotificationSound() {
+      // Create a simple beep sound using Web Audio API
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.value = 800; // Frequency in Hz
+        oscillator.type = 'sine';
+        
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.2);
+      } catch (error) {
+        // Fallback: Use browser beep if Web Audio API is not available
+        console.log('Notification: New submission received!');
+      }
+    }
+
+    // Update email status display
+    function updateEmailStatus() {
+      const checkbox = document.getElementById('emailNotifications');
+      document.getElementById('emailStatus').textContent = checkbox.checked ? 'Enabled' : 'Disabled';
+    }
+
+    // Update auto-mark as read status display
+    function updateAutoMarkAsReadStatus() {
+      const checkbox = document.getElementById('autoMarkAsRead');
+      document.getElementById('autoMarkAsReadStatus').textContent = checkbox.checked ? 'Enabled' : 'Disabled';
+    }
+
+    // Update notification sound status display
+    function updateNotificationSoundStatus() {
+      const checkbox = document.getElementById('notificationSound');
+      document.getElementById('notificationSoundStatus').textContent = checkbox.checked ? 'Enabled' : 'Disabled';
+    }
+
+    // Show alert
+    function showAlert(message, type) {
+      const container = document.getElementById('alertContainer');
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      alert.textContent = message;
+      container.innerHTML = '';
+      container.appendChild(alert);
+      
+      setTimeout(() => {
+        alert.remove();
+      }, 5000);
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Logout is handled by logout.php link, no need for JavaScript function
+
+    // Feature 1: Filter Submissions
+    function filterSubmissions() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+      const projectTypeFilter = document.getElementById('projectTypeFilter').value;
+
+      filteredSubmissions = submissions.filter(sub => {
+        const matchesSearch = !searchTerm || 
+          sub.name.toLowerCase().includes(searchTerm) ||
+          sub.email.toLowerCase().includes(searchTerm) ||
+          sub.message.toLowerCase().includes(searchTerm);
+        
+        const matchesStatus = statusFilter === 'all' || sub.status === statusFilter;
+        const matchesProjectType = projectTypeFilter === 'all' || sub.project_type === projectTypeFilter;
+
+        return matchesSearch && matchesStatus && matchesProjectType;
+      });
+
+      currentPage = 1; // Reset to first page
+      displaySubmissions();
+    }
+
+    // Feature 2: Export Submissions
+    function exportSubmissions(format) {
+      // Use filtered submissions if search/filter is active, otherwise use all submissions
+      const searchTerm = document.getElementById('searchInput').value.trim();
+      const statusFilter = document.getElementById('statusFilter').value;
+      const projectTypeFilter = document.getElementById('projectTypeFilter').value;
+      
+      const hasFilters = searchTerm || statusFilter !== 'all' || projectTypeFilter !== 'all';
+      const exportData = hasFilters && filteredSubmissions.length > 0 ? filteredSubmissions : submissions;
+
+      if (exportData.length === 0) {
+        showAlert('No submissions to export', 'error');
+        return;
+      }
+
+      if (format === 'csv') {
+        exportToCSV(exportData);
+      } else if (format === 'json') {
+        exportToJSON(exportData);
+      }
+    }
+
+    function exportToCSV(data) {
+      const headers = ['ID', 'Date & Time', 'Name', 'Email', 'Phone', 'Company', 'Project Type', 'Budget', 'Timeline', 'Status', 'Message'];
+      const rows = data.map(sub => [
+        sub.id,
+        sub.timestamp,
+        sub.name,
+        sub.email,
+        sub.phone || '',
+        sub.company || '',
+        sub.project_type,
+        sub.budget || '',
+        sub.timeline || '',
+        sub.status,
+        sub.message.replace(/,/g, ';') // Replace commas to avoid CSV issues
+      ]);
+
+      const csvContent = [
+        headers.join(','),
+        ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+      ].join('\n');
+
+      downloadFile(csvContent, 'submissions.csv', 'text/csv');
+      showAlert('Submissions exported to CSV successfully!', 'success');
+    }
+
+    function exportToJSON(data) {
+      const jsonContent = JSON.stringify(data, null, 2);
+      downloadFile(jsonContent, 'submissions.json', 'application/json');
+      showAlert('Submissions exported to JSON successfully!', 'success');
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Feature 3: Bulk Actions
+    function toggleSelection(submissionId, checked) {
+      if (checked) {
+        selectedSubmissions.add(submissionId);
+      } else {
+        selectedSubmissions.delete(submissionId);
+      }
+      updateBulkActionsBar();
+    }
+
+    function toggleSelectAll(checked) {
+      const displaySubs = filteredSubmissions.length > 0 ? filteredSubmissions : submissions;
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const paginatedSubmissions = displaySubs.slice(start, end);
+
+      if (checked) {
+        paginatedSubmissions.forEach(sub => selectedSubmissions.add(sub.id));
+      } else {
+        paginatedSubmissions.forEach(sub => selectedSubmissions.delete(sub.id));
+      }
+
+      // Update checkboxes in table
+      document.querySelectorAll('.admin-table tbody input[type="checkbox"]').forEach(cb => {
+        cb.checked = checked;
+      });
+
+      updateBulkActionsBar();
+    }
+
+    function updateBulkActionsBar() {
+      const count = selectedSubmissions.size;
+      const bar = document.getElementById('bulkActionsBar');
+      const countSpan = document.getElementById('selectedCount');
+
+      countSpan.textContent = count;
+
+      if (count > 0) {
+        bar.classList.add('active');
+      } else {
+        bar.classList.remove('active');
+      }
+    }
+
+    function clearSelection() {
+      selectedSubmissions.clear();
+      document.querySelectorAll('.admin-table input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+      updateBulkActionsBar();
+    }
+
+    async function bulkAction(action) {
+      const count = selectedSubmissions.size;
+      if (count === 0) {
+        showAlert('Please select at least one submission', 'error');
+        return;
+      }
+
+      const actionText = action === 'delete' ? 'delete' : 'archive';
+      if (!confirm(`Are you sure you want to ${actionText} ${count} submission(s)?`)) {
+        return;
+      }
+
+      const formData = new URLSearchParams();
+      formData.append('action', 'bulk_action');
+      formData.append('bulk_action', action);
+      formData.append('submission_ids', Array.from(selectedSubmissions).join(','));
+
+      try {
+        const response = await fetch('admin-dashboard.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          selectedSubmissions.clear();
+          loadStats();
+          loadSubmissions();
+          updateBulkActionsBar();
+          showAlert(result.message, 'success');
+        } else {
+          showAlert('Error performing bulk action', 'error');
+        }
+      } catch (error) {
+        console.error('Error performing bulk action:', error);
+        showAlert('Error performing bulk action', 'error');
+      }
+    }
+
+    // Event listeners
+    document.getElementById('emailNotifications').addEventListener('change', updateEmailStatus);
+    document.getElementById('autoMarkAsRead').addEventListener('change', updateAutoMarkAsReadStatus);
+    document.getElementById('notificationSound').addEventListener('change', function() {
+      updateNotificationSoundStatus();
+      // Test sound when enabled
+      if (this.checked) {
+        playNotificationSound();
+      }
+    });
+    document.getElementById('submissionModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Preloader fade-out
+    window.addEventListener("load", () => {
+      const preloader = document.getElementById("preloader");
+      setTimeout(() => {
+        preloader.classList.add("fade-out");
+        setTimeout(() => preloader.remove(), 800);
+      }, 400);
+    });
+  </script>
+</body>
+</html>
